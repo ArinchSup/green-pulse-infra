@@ -19,7 +19,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: migrate
-          image: 465853822810.dkr.ecr.ap-southeast-1.amazonaws.com/green-pulse/backend:90218d44b7d4dc28b390e0ff479cc3a9a51f4a41
+          image: 465853822810.dkr.ecr.ap-southeast-1.amazonaws.com/green-pulse/backend:51329e8fd7f19981738b63f721a967ef657ae22d
           args: ["migrate"]
           envFrom:
             - secretRef:
