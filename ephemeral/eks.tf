@@ -33,6 +33,11 @@ module "eks" {
     aws-ebs-csi-driver     = {}
     vpc-cni = {
       before_compute = true
+      configuration_values = jsonencode({
+        env = {
+          ENABLE_PREFIX_DELEGATION = "true"
+        }
+      })
     }
   }
   upgrade_policy = {
