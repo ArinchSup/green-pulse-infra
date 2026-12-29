@@ -8,7 +8,7 @@ kubectl delete namespace monitoring --ignore-not-found --timeout=180s
 kubectl delete ingress --all --all-namespaces --ignore-not-found
 
 $vpcId = terraform -chdir=ephemeral output -raw vpc_id
-for ($i = 0; $i -lt ___; $i++) {
+for ($i = 0; $i -lt 30; $i++) {
     $albs = aws elbv2 describe-load-balancers --region ap-southeast-1 --query "LoadBalancers[?VpcId=='$vpcId'].LoadBalancerName" --output text
     if ($LASTEXITCODE -ne 0) { throw "Could not check the load balancers" }
     if (-not $albs) { break }
