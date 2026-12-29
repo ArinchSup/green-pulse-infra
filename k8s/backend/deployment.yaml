@@ -21,7 +21,7 @@ spec:
       labels:
         app: backend
     spec:
-      terminatedGracePeriodSeconds: 45
+      terminationGracePeriodSeconds: 45
       securityContext:
         runAsNonRoot: true
         runAsUser: 65532
